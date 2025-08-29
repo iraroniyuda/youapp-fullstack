@@ -1,0 +1,33 @@
+
+version: '3.9'
+services:
+  mongo:
+    image: mongo:6
+    ports: ['27017:27017']
+    volumes: ['mongo_data:/data/db']
+
+  rabbit:
+    image: rabbitmq:3-management
+    ports: ['5672:5672','15672:15672']
+    environment:
+      RABBITMQ_DEFAULT_USER: youapp
+      RABBITMQ_DEFAULT_PASS: youapp
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  api:
+    build: .
+    ports: ['3000:3000']
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_started
+      rabbit:
+        condition: service_healthy
+
+volumes:
+  mongo_data: {}

@@ -1,0 +1,35 @@
+
+# Node/Nest
+node_modules/
+dist/
+coverage/
+.env
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker junk
+**/.dccache
+
+# OpenAPI artifacts (boleh commit openapi.json kalau mau)
+openapi*.yaml
+# openapi.json
+
+# Flutter
+**/build/
+**/.dart_tool/
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/pubspec.lock           # kalau mau lock, hapus baris ini
+**/.gradle/
+**/android/local.properties
+**/ios/Pods/
+**/ios/.symlinks/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
